@@ -1,0 +1,57 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: finia-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-finia}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-finia_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-finia}
+      TZ: ${DEFAULT_TIMEZONE:-America/Sao_Paulo}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - finia_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-finia} -d ${POSTGRES_DB:-finia}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  api:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      target: api
+    container_name: finia-api
+    profiles: ["app"]
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - ../.env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-finia}:${POSTGRES_PASSWORD:-finia_dev_password}@postgres:5432/${POSTGRES_DB:-finia}
+    ports:
+      - "${API_PORT:-3000}:3000"
+
+  worker:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      target: worker
+    container_name: finia-worker
+    profiles: ["app"]
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - ../.env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-finia}:${POSTGRES_PASSWORD:-finia_dev_password}@postgres:5432/${POSTGRES_DB:-finia}
+
+volumes:
+  finia_pgdata:

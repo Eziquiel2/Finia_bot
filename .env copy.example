@@ -1,0 +1,33 @@
+# ============================================
+# FINIA — Variáveis de Ambiente (.env.example)
+# ============================================
+# Copie este arquivo para `.env` e preencha os valores reais.
+# NUNCA versione o arquivo `.env` no Git.
+
+# Ambiente de execução: development | test | production
+NODE_ENV=development
+
+# Fuso horário padrão para inferência temporal (RN-08)
+DEFAULT_TIMEZONE=America/Sao_Paulo
+
+# Conexão PostgreSQL (compatível com infrastructure/docker-compose.yml)
+DATABASE_URL=postgresql://finia:finia_dev_password@localhost:5432/finia
+
+# Banco de dados dedicado para testes automatizados (opcional; padrão usa DATABASE_URL)
+TEST_DATABASE_URL=postgresql://finia:finia_dev_password@localhost:5432/finia_test
+
+# Token do Bot do Telegram obtido via @BotFather
+# ATENÇÃO: Use um bot exclusivo em desenvolvimento para evitar conflito 409
+TELEGRAM_BOT_TOKEN=0000000000:REPLACE_WITH_YOUR_TELEGRAM_BOT_TOKEN
+
+# Chave da API OpenAI para extração semântica (gpt-4o-mini)
+OPENAI_API_KEY=sk-REPLACE_WITH_YOUR_OPENAI_API_KEY
+
+# Modelo OpenAI utilizado na extração estruturada
+OPENAI_MODEL=gpt-4o-mini
+
+# Porta HTTP da API (Fastify / healthcheck)
+API_PORT=3000
+
+# Nível de log estruturado: fatal | error | warn | info | debug | trace | silent
+LOG_LEVEL=info

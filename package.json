@@ -1,0 +1,32 @@
+{
+  "name": "finia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FINIA - Assistente financeiro multiusuário via Telegram com IA",
+  "packageManager": "pnpm@10.6.5",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "clean": "pnpm -r clean",
+    "lint": "pnpm -r lint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev": "pnpm --filter @finia/api dev",
+    "dev:worker": "pnpm --filter @finia/worker dev",
+    "db:generate": "pnpm --filter @finia/database db:generate",
+    "db:migrate": "pnpm --filter @finia/database db:migrate",
+    "db:seed": "pnpm --filter @finia/database db:seed",
+    "db:local:start": "\"C:/Program Files/PostgreSQL/18/bin/pg_ctl.exe\" -D .pgdata -l .pgdata/postgres.log -o \"-p 5433\" start",
+    "db:local:stop": "\"C:/Program Files/PostgreSQL/18/bin/pg_ctl.exe\" -D .pgdata stop -m fast",
+    "db:local:status": "\"C:/Program Files/PostgreSQL/18/bin/pg_ctl.exe\" -D .pgdata status"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "dotenv": "^16.4.7",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}

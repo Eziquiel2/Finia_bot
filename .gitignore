@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs & temporary files
+*.log
+tmp/
+coverage/
+.pgdata/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

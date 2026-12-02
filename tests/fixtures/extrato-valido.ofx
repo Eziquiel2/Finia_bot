@@ -1,0 +1,38 @@
+OFXHEADER:100
+DATA:OFXSGML
+VERSION:102
+SECURITY:NONE
+ENCODING:UTF-8
+
+<OFX>
+  <BANKMSGSRSV1>
+    <STMTTRNRS>
+      <STMTRS>
+        <CURDEF>BRL
+        <BANKTRANLIST>
+          <STMTTRN>
+            <TRNTYPE>DEBIT
+            <DTPOSTED>20260310120000[-3:BRT]
+            <TRNAMT>-28.00
+            <FITID>FIT-20260310-001
+            <MEMO>UBER *TRIP SAO PAULO
+          </STMTTRN>
+          <STMTTRN>
+            <TRNTYPE>DEBIT
+            <DTPOSTED>20260311153000[-3:BRT]
+            <TRNAMT>-145.90
+            <FITID>FIT-20260311-002
+            <MEMO>SUPERMERCADO EXTRA
+          </STMTTRN>
+          <STMTTRN>
+            <TRNTYPE>CREDIT
+            <DTPOSTED>20260305090000[-3:BRT]
+            <TRNAMT>3500.00
+            <FITID>FIT-20260305-003
+            <MEMO>DEPOSITO SALARIO EMPRESA
+          </STMTTRN>
+        </BANKTRANLIST>
+      </STMTRS>
+    </STMTTRNRS>
+  </BANKMSGSRSV1>
+</OFX>
